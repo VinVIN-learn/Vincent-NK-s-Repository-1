@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Keren</title>
+    <!-- Penjelasan: Baris ini memuat library TailwindCSS dari CDN (Content Delivery Network). TailwindCSS adalah framework CSS untuk mendesain tampilan web dengan cepat menggunakan class-class utility langsung di dalam HTML, tanpa perlu menulis file CSS terpisah. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="Vincent Nathaniel Kasmara_File 2.html" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4">
+        
+        <!-- Penjelasan: Bagian ini difungsikan untuk menampilkan gambar status. id="statusImage" diberikan agar JavaScript bisa menemukan dan mengubah gambar ini. Awalnya, gambar menampilkan teks "Kalkulator", dan akan berubah menjadi "Sukses!" atau "Error!" tergantung hasil perhitungan. -->
+
+        <div>
+    <!-- MODIFIKASI: Menambahkan Nama dan NIM -->
+    <p class="text-center text-sm text-gray-400">Vincent Nathaniel Kasmara</p>
+    <p class="text-center text-xs text-gray-500 mb-2">1710624113</p>
+    <img id="statusImage" 
+         src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+         alt="Status Kalkulator"
+         class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Penjelasan: Ini adalah screen kalkulator yang menggunakan tag <input> dengan tipe text. id="display" digunakan oleh JavaScript untuk menampilkan angka dan hasil perhitungan. -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Penjelasan: Ini adalah tempat tombol-tombol kalkulator yang menggunakan grid dari TailwindCSS untuk menyusun tombol dalam 4 kolom (grid-cols-4) dengan jarak antar tombol (gap-3). -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Penjelasan: Ini adalah baris pertama tombol. Setiap tombol memiliki atribut data-value yang menyimpan nilai (misal: "C", "7", "/"). Lalu, JavaScript akan membaca data-value di sini untuk mengetahui tombol mana yang ditekan. Class lain dari TailwindCSS digunakan untuk styling (warna, ukuran, bayangan). -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-pink-600 hover:bg-pink-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-purple-600 hover:bg-purple-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Penjelasan: Bagian ini adalah baris tombol untuk angka 7, 8, 9, dan operator perkalian (*). Lalu, JavaScript akan membaca data-value di sini untuk mengetahui tombol mana yang ditekan. Class lain dari TailwindCSS digunakan untuk styling (warna, ukuran, bayangan).  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-purple-600 hover:bg-purple-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!--  Penjelasan: Bagian ini adalah baris tombol untuk angka 4, 5, 6, dan operator pengurangan (-). Lalu, JavaScript akan membaca data-value di sini untuk mengetahui tombol mana yang ditekan. Class lain dari TailwindCSS digunakan untuk styling (warna, ukuran, bayangan). -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-purple-600 hover:bg-purple-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!--  Penjelasan: Bagian ini adalah baris tombol untuk angka 1, 2, 3, dan operator penjumlahan (+). Lalu, JavaScript akan membaca data-value di sini untuk mengetahui tombol mana yang ditekan. Class lain dari TailwindCSS digunakan untuk styling (warna, ukuran, bayangan).  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-purple-600 hover:bg-purple-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!--  Penjelasan: Bagian ini adalah baris terakhir tombol dan tombol = diberi warna hijau untuk menandakan aksi kalkulasi. Lalu, JavaScript akan membaca data-value di sini untuk mengetahui tombol mana yang ditekan. Class lain dari TailwindCSS digunakan untuk styling (warna, ukuran, bayangan).  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-cyan-500 hover:bg-cyan-400 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+<script src="Vincent Nathaniel Kasmara_File 3.js"></script>
+</body>
+</html>
